@@ -5,9 +5,9 @@
   <img alt="SAMA" src="https://raw.githubusercontent.com/sama-fi/.github/HEAD/profile/logo-light.svg" width="280">
 </picture>
 
-### Find the other side of your rebalance.
+### Don't swap alone.
 
-**Wallet-to-wallet matching for tokenized stocks on Solana.**
+**Swap tokenized stocks and rebalance your portfolio on Solana, matched wallet to wallet.**
 
 [Website](https://samafi.xyz) &nbsp;·&nbsp; [App](https://app.samafi.xyz) &nbsp;·&nbsp; [Docs](https://docs.samafi.xyz)
 
@@ -26,89 +26,115 @@
 
 ## What is SAMA?
 
-When you rebalance your portfolio, you usually trade against a liquidity pool and pay its fees. But often someone else wants to make the exact opposite trade.
+A normal swap trades against a pool, and you pay the pool's spread and price impact. Often another wallet is making the opposite trade at the same moment, but the two of you never meet.
 
-**SAMA finds that person.** It matches your rebalance with others heading the other way, even across three or four wallets, and swaps directly between you. What matches skips the pool entirely.
+**SAMA matches those wallets with each other first**, at one shared reference price, and the Solana program moves the tokens directly between them. Only the part that finds no match is left for a market.
 
-*"SAMA" means "the same" and "together" in Indonesian.*
+*The name is Indonesian. "Sama" means "the same", and "bersama" means "together": two wallets that hold the same stocks but trade in opposite directions settle together.*
 
 ## Why it matters
 
-Tokenized US stocks (xStocks) now trade on Solana, but many of them trade in thin pools, and every wallet that rebalances pays the pool on its own. Even when two people want opposite trades, they never find each other, so both pay the pool.
+Moving from one tokenized stock to another usually goes through a pool and a stablecoin. Each hop costs a pool fee, price impact and a network fee. A rebalance is a set of sells and buys, so you pay those costs several times over. Many tokenized-stock pools are thin, so price impact adds up quickly.
 
 ## How it works
 
-1. **Sign in** with your email (you get an embedded Solana wallet) or connect Phantom, Solflare or Backpack.
-2. **Set your target mix.** Pick a preset or choose your own percentages.
-3. **Pick a Circle.** A Circle is a pair of tokens, such as NVDAx and USDC. Everyone who wants to trade that pair meets there, so opposite trades find each other. You can also open a new Circle for a $1 fee.
-4. **Place your order.** One signature approves exactly the amount you sell and seals the order in the open round. Nothing leaves your wallet yet.
-5. **Match.** When the round closes, SAMA matches opposite orders, including loops of up to four wallets, and settles them in **one transaction**: either every transfer happens or none does.
-6. **Decide what's left.** Anything that found no match can go to the next round or fill on Jupiter within the price limit you set.
+1. **Sign in.** Use an email or social account, and SAMA creates an embedded Solana wallet for you. Or connect your own wallet, such as Phantom, Solflare or Backpack. SAMA never asks for your seed phrase or private key.
+2. **Get test tokens.** Claim test USDC and stock tokens from the in-app **Faucet**. Keep a little Devnet SOL for network fees.
+3. **Swap or rebalance.** Use **Swap** when you know what to sell and what to receive. Use **Rebalance** when you have a target mix: SAMA waits until a holding drifts out of its band, then proposes the orders that close the gap.
+4. **Sign the order.** One transaction approves exactly the amount you sell and places the order in the current round, together with the minimum you accept. Your tokens stay in your wallet.
+5. **Match and settle.** Rounds last about 30 seconds. When a round ends, SAMA looks for orders that fit together at one reference price, including rings of up to four wallets. Each ring settles in **one atomic transaction**.
+6. **Finish the rest.** If only part of your order matched, the rest is a leftover. Place a new order in a later round, or use **Swap the rest** to finish it in one transaction you sign yourself.
 
-**A simple example.** Rina wants to swap TSLAx for NVDAx, Dimas wants NVDAx for GOOGLx, and Sari wants GOOGLx for TSLAx. No two of them fit, but together they form a loop. SAMA settles all three trades directly between them, and nobody pays the pool.
+**Example.** Rina sells TSLAx for NVDAx, Dimas sells NVDAx for GOOGLx, and Sari sells GOOGLx for TSLAx. No two of them fit, but together they close a ring. SAMA settles all three trades in one transaction, directly between their wallets, with no pool involved.
 
-## What you can do in SAMA
+## What you can do
 
-- **See your portfolio live.** Balances are read straight from Solana, with the gap to your target shown in dollars.
-- **Rebalance in one review.** See every trade, the total traded and the price guard before you sign.
-- **Browse Circles and markets.** Each stock has its own page with price chart, 24-hour volume and the Circles it trades in.
-- **Open your own Circle.** Pay a $1 fee on-chain, and the Circle page shows who created it.
-- **Explore the chain.** The built-in explorer shows rounds, wallets and transfers.
-- **Keep your history.** Swaps, rebalances, transfers and faucet claims appear in Activity.
-- **Use it your way.** Mobile-first, light and dark mode.
+- **Markets.** Look up any token: its price chart, figures and news.
+- **Swap.** Exchange one token for another and see your minimum before you sign.
+- **Rebalance.** Set a target mix, and get proposed orders when a holding drifts outside its band.
+- **Smart advice.** Ask about prices, indicators and news in plain words. It explains and proposes, but it never signs or trades.
+- **Circles.** A Circle groups the activity for one pair: 24-hour matched volume, swaps, active wallets and recent matches. You can open a Circle for a pair nobody has started yet, for a one-time $1 fee.
+- **Activity and Explorer.** Follow every order, round, ring and transfer.
+- **Send and Receive.** Works on mobile, in light and dark mode.
 
-## Devnet and test tokens
+## Safety and trust
 
-SAMA currently runs on **Solana devnet**. The tokens are test tokens with no real value, and a **Devnet** badge in the top bar always shows which network you are on.
+- **Non-custodial.** SAMA has no vault and no balance. Tokens move directly from one wallet to the next.
+- **Limited approval.** An order approves only the amount you sell. Nothing else in your wallet is approved.
+- **Your minimum holds.** The program rejects any settlement that gives you less, scaled down for a partial fill.
+- **All or nothing.** Every leg of a ring settles in one transaction. If one leg fails, nothing moves.
+- **Price guard.** Every settlement must stay within 5% of the round's CoinGecko reference price (10% while the US stock market is closed).
+- **Exits always work.** You can cancel while the round is open, and close an ended or expired order without SAMA's help.
+- **You sign every order.** Nothing trades for you, including the AI.
+- **Open program.** The SAMA program on Devnet is [`DS2j…LTxm`](https://explorer.solana.com/address/DS2jsGXHzJGdovHDCzMBjDeNY3UHBX9jA9icwxjiLTxm?cluster=devnet).
 
-You can get free test tokens from the in-app **Faucet**. It gives a small amount per token, protected by a human check (Cloudflare Turnstile) and per-wallet limits. For more, write to support@samafi.xyz.
+Some things still depend on trusting SAMA: a keeper posts the prices, the matcher picks the rings, and order details are not private. The [security model](https://docs.samafi.xyz/security/) explains each one.
+
+## Fees
+
+- **Protocol fee:** none at present.
+- **Network fees:** normal Solana fees, paid in SOL.
+- **Leftover swaps:** the venue's own fee and price impact (a Meteora pool on Devnet, Jupiter on mainnet).
+- **New Circle:** a one-time $1 fee.
+
+## Status
+
+SAMA runs on **Solana Devnet**. A **Devnet** badge in the top bar shows which network you are on.
+
+- Tokens are test tokens with no market value.
+- Test agents place most of the orders, so volume and Circle figures reflect test traffic, not real demand.
+- Orders are limited to between $1 and $10,000 on Devnet.
+- The settlement program has **not been externally audited**. Mainnet needs its own deployment, real asset mints, an audit and a multisig.
+
+Read [Limits and honest status](https://docs.samafi.xyz/limitations/) before relying on any number you see.
 
 ## Getting started
 
 You need:
-- An email address, or a Solana wallet such as Phantom, Solflare or Backpack.
-- A little devnet SOL for network fees, and test tokens from the Faucet.
+- An email or social account, or a Solana wallet such as Phantom, Solflare or Backpack.
+- A little Devnet SOL from the [Solana faucet](https://faucet.solana.com/), and test tokens from the SAMA Faucet.
 
-**[Open the app →](https://app.samafi.xyz)**
+The Faucet has a human check, and each token has its own 24-hour cooldown plus daily limits.
 
-## Safety and trust
-
-- **Non-custodial.** SAMA never holds your tokens and never sees your keys. Tokens move straight from wallet to wallet.
-- **Exact approvals.** An order approves only the amount you sell, nothing open-ended, and it expires.
-- **All or nothing.** A matched ring settles completely or not at all.
-- **Price guard.** Fills are limited to a band around the reference price.
-- **Open program.** The SAMA program on devnet is [`DS2j…LTxm`](https://explorer.solana.com/address/DS2jsGXHzJGdovHDCzMBjDeNY3UHBX9jA9icwxjiLTxm?cluster=devnet).
+**[Open the app →](https://app.samafi.xyz)** &nbsp;·&nbsp; **[Follow the quickstart →](https://docs.samafi.xyz/quickstart/)**
 
 ## Questions
 
 <details>
 <summary><b>What if nobody matches my trade?</b></summary>
-Nothing moves, and that's a valid result. Only the part that finds an opposite order is sent. The rest stays in your wallet and can go to the next round or to Jupiter.
+
+Nothing moves, and your tokens stay in your wallet. That is a valid result, not an error. An order settles only in the round it was placed in, so you can place a new order in a later round, or finish a partial fill with **Swap the rest**.
 </details>
 
 <details>
 <summary><b>Do I pay fees?</b></summary>
-The matched part pays no pool fee, spread or price impact. You pay normal Solana network fees in SOL. Opening a new Circle costs $1.
+
+SAMA currently charges no protocol fee. You pay Solana network fees in SOL. A leftover swap pays the venue's fee and price impact, and opening a new Circle costs a one-time $1.
 </details>
 
 <details>
-<summary><b>Can SAMA move my money?</b></summary>
-No. You approve the exact amount of each order. Without your signature nothing is sent.
+<summary><b>Can SAMA take my tokens?</b></summary>
+
+No. The program can move only the amount you approved, and only inside a settlement that gives you at least your minimum.
+</details>
+
+<details>
+<summary><b>Are my orders private?</b></summary>
+
+No. The token you sell and the amount are public on chain, and the operator sees every order detail.
 </details>
 
 <details>
 <summary><b>Is SAMA audited?</b></summary>
-Not yet. SAMA is early-stage and runs on devnet only.
+
+Not yet. SAMA is early-stage and runs on Devnet only.
 </details>
 
 <details>
 <summary><b>Is this investment advice?</b></summary>
-No. SAMA coordinates the trades you choose. It gives no investment advice.
+
+No. SAMA coordinates the trades you choose, and Smart advice only explains and proposes. Neither gives investment advice. SAMA is not available in restricted regions.
 </details>
-
-## Status
-
-SAMA is early-stage. The program and app run on Solana devnet with test tokens. A mainnet launch needs an external audit first.
 
 ## Links
 
@@ -116,8 +142,9 @@ SAMA is early-stage. The program and app run on Solana devnet with test tokens. 
 |---|---|
 | **Website** | [samafi.xyz](https://samafi.xyz) |
 | **App** | [app.samafi.xyz](https://app.samafi.xyz) |
-| **Guide** | [docs.samafi.xyz](https://docs.samafi.xyz) |
+| **Docs** | [docs.samafi.xyz](https://docs.samafi.xyz) · [How matching works](https://docs.samafi.xyz/matching/) · [Security model](https://docs.samafi.xyz/security/) |
 | **Code** | [sama-frontend](https://github.com/sama-fi/sama-frontend) · [sama-backend](https://github.com/sama-fi/sama-backend) |
+| **Support** | [support@samafi.xyz](mailto:support@samafi.xyz) |
 
 ---
 
