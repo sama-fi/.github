@@ -11,7 +11,6 @@
 
 
 [Website](https://samafi.xyz) &nbsp;·&nbsp; [App](https://app.samafi.xyz) &nbsp;·&nbsp; [Docs](https://docs.samafi.xyz)
-
 [![Solana](https://img.shields.io/badge/Solana-devnet-000000?logo=solana&logoColor=white)](https://explorer.solana.com/address/DS2jsGXHzJGdovHDCzMBjDeNY3UHBX9jA9icwxjiLTxm?cluster=devnet)
 ![Anchor](https://img.shields.io/badge/Anchor-Rust-363636?logo=rust&logoColor=white)
 ![Next.js](https://img.shields.io/badge/Next.js-16-000000?logo=nextdotjs&logoColor=white)
@@ -19,6 +18,8 @@
 </div>
 
 ---
+<img width="1600" height="900" alt="X Post — iPhone duo 16_9" src="https://github.com/user-attachments/assets/1918c6a1-c560-4b3c-8cf3-91496456820f" />
+
 <img width="1448" height="959" alt="Group 1" src="https://github.com/user-attachments/assets/21174e1c-1541-4cb6-aa15-35a4cfa995e9" />
 
 <img width="1600" height="900" alt="X Post — Rebalance in one tap" src="https://github.com/user-attachments/assets/6329ef13-c854-41eb-982f-66794c0dedfc" />
