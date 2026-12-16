@@ -9,8 +9,6 @@
 
 **Swap tokenized stocks and rebalance your portfolio on Solana, matched wallet to wallet.**
 
-<img width="1200" height="630" alt="Link Preview — 1200×630" src="https://github.com/user-attachments/assets/109221c2-3897-4dda-8e12-a9d37902f8d7" />
-
 
 [Website](https://samafi.xyz) &nbsp;·&nbsp; [App](https://app.samafi.xyz) &nbsp;·&nbsp; [Docs](https://docs.samafi.xyz)
 
