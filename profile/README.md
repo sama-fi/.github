@@ -67,9 +67,9 @@ Moving from one tokenized stock to another usually goes through a pool and a sta
 - **Activity and Explorer.** Follow every order, round, ring and transfer on Solana.
 - **Send and Receive.** Works on mobile, in light and dark mode.
 
-## What's new since 1 December 2026
+## What's new 
 
-SAMA started on BNB Chain in October 2026. Everything below was built for Solana during the hackathon window (1 to 15 December 2026):
+Everything below was built for Solana during the hackathon window
 
 - The SAMA settlement program in Anchor, deployed on Solana Devnet.
 - Round-based matching with rings of up to four wallets, each ring settled in one atomic transaction.
