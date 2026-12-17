@@ -9,11 +9,12 @@
 
 **Swap tokenized stocks and rebalance your portfolio on Solana, matched wallet to wallet.**
 
+[Website](https://samafi.xyz) &nbsp;·&nbsp; [App](https://app.samafi.xyz) &nbsp;·&nbsp; [Docs](https://docs.samafi.xyz) &nbsp;·&nbsp; [Demo video](#) <!-- [ISI: link YouTube atau Loom] -->
 
-[Website](https://samafi.xyz) &nbsp;·&nbsp; [App](https://app.samafi.xyz) &nbsp;·&nbsp; [Docs](https://docs.samafi.xyz)
 [![Solana](https://img.shields.io/badge/Solana-devnet-000000?logo=solana&logoColor=white)](https://explorer.solana.com/address/DS2jsGXHzJGdovHDCzMBjDeNY3UHBX9jA9icwxjiLTxm?cluster=devnet)
 ![Anchor](https://img.shields.io/badge/Anchor-Rust-363636?logo=rust&logoColor=white)
 ![Next.js](https://img.shields.io/badge/Next.js-16-000000?logo=nextdotjs&logoColor=white)
+![CoinGecko](https://img.shields.io/badge/Data-CoinGecko-8dc63f)
 
 </div>
 
@@ -25,14 +26,21 @@
 <img width="1600" height="900" alt="X Post — Rebalance in one tap" src="https://github.com/user-attachments/assets/6329ef13-c854-41eb-982f-66794c0dedfc" />
 <img width="1600" height="900" alt="X Post — 0 00% price impact" src="https://github.com/user-attachments/assets/0e666bf3-2a7a-4234-beb7-8c994472a758" />
 
-
 ## What is SAMA?
 
 A normal swap trades against a pool, and you pay the pool's spread and price impact. Often another wallet is making the opposite trade at the same moment, but the two of you never meet.
 
-**SAMA matches those wallets with each other first**, at one shared reference price, and the Solana program moves the tokens directly between them. Only the part that finds no match is left for a market.
+**SAMA matches those wallets with each other first**, at one shared CoinGecko reference price, and the Solana program moves the tokens directly between them. Only the part that finds no match is left for a pool.
 
 *The name is Indonesian. "Sama" means "the same", and "bersama" means "together": two wallets that hold the same stocks but trade in opposite directions settle together.*
+
+| | |
+|---|---|
+| **Live app** | [app.samafi.xyz](https://app.samafi.xyz) (Solana Devnet) |
+| **Demo video (3 min)** | [ISI: link YouTube atau Loom] |
+| **Docs** | [docs.samafi.xyz](https://docs.samafi.xyz) |
+| **Program (Devnet)** | [`DS2jsGXHzJGdovHDCzMBjDeNY3UHBX9jA9icwxjiLTxm`](https://explorer.solana.com/address/DS2jsGXHzJGdovHDCzMBjDeNY3UHBX9jA9icwxjiLTxm?cluster=devnet) |
+| **Track** | Long Tail hackathon: Trading & Financial Markets with CoinGecko data |
 
 ## Why it matters
 
@@ -42,7 +50,7 @@ Moving from one tokenized stock to another usually goes through a pool and a sta
 
 1. **Sign in.** Use an email or social account, and SAMA creates an embedded Solana wallet for you. Or connect your own wallet, such as Phantom, Solflare or Backpack. SAMA never asks for your seed phrase or private key.
 2. **Get test tokens.** Claim test USDC and stock tokens from the in-app **Faucet**. Keep a little Devnet SOL for network fees.
-3. **Swap or rebalance.** Use **Swap** when you know what to sell and what to receive. Use **Rebalance** when you have a target mix: SAMA waits until a holding drifts out of its band, then proposes the orders that close the gap.
+3. **Swap or rebalance.** Use **Swap** when you know what to sell and what to receive. Use **Rebalance** when you have a target mix: SAMA waits until a holding leaves its band, then proposes the orders that close the gap.
 4. **Sign the order.** One transaction approves exactly the amount you sell and places the order in the current round, together with the minimum you accept. Your tokens stay in your wallet.
 5. **Match and settle.** Rounds last about 30 seconds. When a round ends, SAMA looks for orders that fit together at one reference price, including rings of up to four wallets. Each ring settles in **one atomic transaction**.
 6. **Finish the rest.** If only part of your order matched, the rest is a leftover. Place a new order in a later round, or use **Swap the rest** to finish it in one transaction you sign yourself.
@@ -51,13 +59,58 @@ Moving from one tokenized stock to another usually goes through a pool and a sta
 
 ## What you can do
 
-- **Markets.** Look up any token: its price chart, figures and news.
+- **Markets.** Price, chart, market data and news for each tokenized stock.
 - **Swap.** Exchange one token for another and see your minimum before you sign.
-- **Rebalance.** Set a target mix, and get proposed orders when a holding drifts outside its band.
+- **Rebalance.** Set a target mix. When a holding drifts out of its band (5 points or 20% of its target weight, whichever is wider), you get proposed orders and sign each one.
 - **Smart advice.** Ask about prices, indicators and news in plain words. It explains and proposes, but it never signs or trades.
-- **Circles.** A Circle groups the activity for one pair: 24-hour matched volume, swaps, active wallets and recent matches. You can open a Circle for a pair nobody has started yet, for a one-time $1 fee.
-- **Activity and Explorer.** Follow every order, round, ring and transfer.
+- **Circles.** A Circle groups the activity for one pair: 24-hour matched volume, fills, active wallets, recent matches, and how much matched fills saved compared with the pool. You can open a Circle for a pair nobody has started yet, for a one-time $1 fee.
+- **Activity and Explorer.** Follow every order, round, ring and transfer on Solana.
 - **Send and Receive.** Works on mobile, in light and dark mode.
+
+## What's new since 1 December 2026
+
+SAMA started on BNB Chain in October 2026. Everything below was built for Solana during the hackathon window (1 to 15 December 2026):
+
+- The SAMA settlement program in Anchor, deployed on Solana Devnet.
+- Round-based matching with rings of up to four wallets, each ring settled in one atomic transaction.
+- Rebalance to a target mix, with a drift band and per-order signing.
+- Circles with a measured "Saved" figure, compared against a Meteora quote taken before settlement.
+- Explorer, Activity and the in-app Faucet.
+- CoinGecko reference prices, price history, market data and news.
+
+## How the numbers are made
+
+This track asks whether the numbers are right and whether the risk is visible. Here is where each number comes from.
+
+| Number | Source and rule |
+|---|---|
+| **Reference price** | CoinGecko `/simple/price`, refreshed every 30 seconds. A failed refresh keeps the previous snapshot and its timestamp, so a stale price shows as stale. |
+| **Settlement price** | Every fill must stay within 5% of the round's CoinGecko reference price (10% while the US stock market is closed). The program rejects anything outside that. |
+| **Your minimum** | Signed with the order. The program rejects any settlement that gives you less, scaled down for a partial fill. |
+| **Saved 24h (Circles)** | The confirmed output of each matched fill, compared with a Devnet Meteora quote for the same input taken before settlement. Only fills with a matching quote count. A negative value means the pool quoted more, and it is kept in the total. Network fees are excluded. |
+| **Rebalance plan** | Current weights from your balances at CoinGecko prices, compared with your target. Assets in your wallet but not in your target are never sold and are not counted in the weights. Trades under $1 are skipped as dust, and the plan never spends more than the wallet holds. |
+
+## How the CoinGecko API is used
+
+| Where | What SAMA takes from CoinGecko | Why |
+|---|---|---|
+| Matching rounds | Reference price for each tokenized stock | Every ring settles at one shared price, checked by the 5% / 10% price guard |
+| Swap and Rebalance | Price and 24h change | Shows what you sell and receive in USD, and builds the rebalance plan |
+| Markets | Price history (candles), market cap, volume, supply, range | Chart and key stats for each token |
+| Markets and Home | News for each asset | Context before you trade |
+| Gap Monitor | Reference price compared with a Jupiter mainnet quote | Measures how far a pool quote is from the reference price |
+
+**Endpoints used:** `/simple/price`, `/coins/{id}`, `/coins/{id}/ohlc`, `/coins/{id}/market_chart`, `/coins/markets` and `/news`. The key is read on the server only (`COINGECKO_PRO_KEY`, or `COINGECKO_API_KEY` for the Demo plan) and is never sent to the browser.
+
+Screens that show CoinGecko data name CoinGecko as the source next to the number.
+
+## How Solana is used
+
+- **Settlement program (Anchor).** Holds no funds. An order approves only the amount you sell and records your minimum. A ring of up to four wallets settles in one atomic transaction, so if one leg fails nothing moves.
+- **Orders.** One signature places the order in the current round (about 30 seconds). You can cancel while the round is open, and close an ended or expired order without SAMA's help.
+- **Leftovers.** The unmatched part stays in your wallet. You can swap it in a Meteora pool with a separate signature (Jupiter on mainnet).
+- **Wallets.** Phantom, Solflare or Backpack, or an embedded wallet created through Privy when you sign in with email.
+- **Sign-in.** Sign In With Solana. The backend checks that the order on chain matches what was registered, so `min_receive` can't be loosened after signing.
 
 ## Safety and trust
 
@@ -79,26 +132,79 @@ Some things still depend on trusting SAMA: a keeper posts the prices, the matche
 - **Leftover swaps:** the venue's own fee and price impact (a Meteora pool on Devnet, Jupiter on mainnet).
 - **New Circle:** a one-time $1 fee.
 
-## Status
+## Repositories
+
+| Repo | What it is |
+|---|---|
+| [sama-finance-fe](https://github.com/sama-fi/sama-finance-fe) | This app (Next.js 16, Solana Kit, Privy) |
+| [sama-rust-backend](https://github.com/sama-fi/sama-rust-backend) | Rust API: auth, prices, rounds, order registration |
+| [sama-contracts](https://github.com/sama-fi/sama-contracts) | Anchor settlement program, ring arithmetic and Devnet tooling |
+| [-sdk-sama](https://github.com/sama-fi/-sdk-sama) | TypeScript SDK for the program |
+| [sama-docs](https://github.com/sama-fi/sama-docs) | Documentation site |
+
+## Run it
+
+### Fastest: use the live app
+
+1. Open [app.samafi.xyz](https://app.samafi.xyz).
+2. Sign in with email, or connect Phantom, Solflare or Backpack set to Devnet.
+3. Get a little Devnet SOL from [faucet.solana.com](https://faucet.solana.com), then claim test USDC and stock tokens from **Faucet** in the app. The Faucet has a human check, and each token has its own 24-hour cooldown plus daily limits.
+4. Try **Swap** (for example NVDAx to TSLAx), then **Rebalance**, then follow the round in **Explorer**.
+
+### Run the frontend locally
+
+Requirements: Node 20.9 or newer (22 for the tests) and pnpm 10.
+
+```bash
+git clone https://github.com/sama-fi/sama-finance-fe.git
+cd sama-finance-fe
+pnpm install --frozen-lockfile
+cp .env.example .env.local
+pnpm dev
+```
+
+Open [localhost:3200](http://localhost:3200).
+
+`.env.example` already points the app at the hosted Devnet API, so you don't need to run the backend:
+
+```bash
+NEXT_PUBLIC_API_URL=https://api.samafi.xyz
+NEXT_PUBLIC_CLUSTER=devnet
+NEXT_PUBLIC_RPC_URL=https://api.devnet.solana.com
+NEXT_PUBLIC_RPC_WS_URL=wss://api.devnet.solana.com
+```
+
+Sign-in goes through Privy, for both email and wallet extensions. To sign orders locally, set `NEXT_PUBLIC_PRIVY_APP_ID` (and `NEXT_PUBLIC_PRIVY_CLIENT_ID` if your Privy app uses one) from your own Privy project, and add `http://localhost:3200` to its allowed origins. Without it, the app runs read-only: Markets, prices, Circles and Explorer work, but you can't sign in.
+
+Optional variables. The ones without `NEXT_PUBLIC_` stay on the server:
+
+| Variable | Used for |
+|---|---|
+| `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | The human check on the Faucet |
+| `AI_BASE_URL`, `AI_API_KEY`, `AI_MODEL` | Smart advice and chat (any OpenAI-compatible gateway) |
+| `FMP_API_KEY` | Analyst ratings in Markets |
+| `SEC_USER_AGENT` | Company figures from SEC EDGAR |
+
+Restart `pnpm dev` after you change `.env.local`. The full guide is at [docs.samafi.xyz/setup](https://docs.samafi.xyz/setup/).
+
+### Checks
+
+```bash
+pnpm check   # typecheck and tests
+pnpm build
+```
+
+## Honest status
 
 SAMA runs on **Solana Devnet**. A **Devnet** badge in the top bar shows which network you are on.
 
 - Tokens are test tokens with no market value.
-- Test agents place most of the orders, so volume and Circle figures reflect test traffic, not real demand.
-- Orders are limited to between $1 and $10,000 on Devnet.
+- Test agents place most orders, so volume and Circle figures reflect test traffic, not real demand.
+- Orders are limited to $1 to $10,000 on Devnet.
 - The settlement program has **not been externally audited**. Mainnet needs its own deployment, real asset mints, an audit and a multisig.
+- Rebalancing manages exposure. It can't guarantee higher returns, and a counterparty is never guaranteed.
 
 Read [Limits and honest status](https://docs.samafi.xyz/limitations/) before relying on any number you see.
-
-## Getting started
-
-You need:
-- An email or social account, or a Solana wallet such as Phantom, Solflare or Backpack.
-- A little Devnet SOL from the [Solana faucet](https://faucet.solana.com/), and test tokens from the SAMA Faucet.
-
-The Faucet has a human check, and each token has its own 24-hour cooldown plus daily limits.
-
-**[Open the app →](https://app.samafi.xyz)** &nbsp;·&nbsp; **[Follow the quickstart →](https://docs.samafi.xyz/quickstart/)**
 
 ## Questions
 
@@ -138,6 +244,14 @@ Not yet. SAMA is early-stage and runs on Devnet only.
 No. SAMA coordinates the trades you choose, and Smart advice only explains and proposes. Neither gives investment advice. SAMA is not available in restricted regions.
 </details>
 
+## Attribution
+
+Price, market and news data by [CoinGecko](https://www.coingecko.com).
+
+## License
+
+[ISI]
+
 ## Links
 
 | | |
@@ -145,7 +259,6 @@ No. SAMA coordinates the trades you choose, and Smart advice only explains and p
 | **Website** | [samafi.xyz](https://samafi.xyz) |
 | **App** | [app.samafi.xyz](https://app.samafi.xyz) |
 | **Docs** | [docs.samafi.xyz](https://docs.samafi.xyz) · [How matching works](https://docs.samafi.xyz/matching/) · [Security model](https://docs.samafi.xyz/security/) |
-| **Code** | [sama-frontend](https://github.com/sama-fi/sama-frontend) · [sama-backend](https://github.com/sama-fi/sama-backend) |
 | **Support** | [support@samafi.xyz](mailto:support@samafi.xyz) |
 
 ---
