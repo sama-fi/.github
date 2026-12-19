@@ -146,7 +146,7 @@ Some things still depend on trusting SAMA: a keeper posts the prices, the matche
 
 ### Fastest: use the live app
 
-1. Open [app.samafi.xyz](https://app.samafi.xyz).
+1. Open [samafi.xyz](https://samafi.xyz).
 2. Sign in with email, or connect Phantom, Solflare or Backpack set to Devnet.
 3. Get a little Devnet SOL from [faucet.solana.com](https://faucet.solana.com), then claim test USDC and stock tokens from **Faucet** in the app. The Faucet has a human check, and each token has its own 24-hour cooldown plus daily limits.
 4. Try **Swap** (for example NVDAx to TSLAx), then **Rebalance**, then follow the round in **Explorer**.
