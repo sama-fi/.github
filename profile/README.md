@@ -37,7 +37,7 @@ A normal swap trades against a pool, and you pay the pool's spread and price imp
 | | |
 |---|---|
 | **Live app** | [app.samafi.xyz](https://app.samafi.xyz) (Solana Devnet) |
-| **Demo video ** | [Demo Video](https://youtu.be/kBW5orVlHFg?is=uXBe33O4usl5sity)] |
+| **Demo video ** | [Demo Video](https://youtu.be/kBW5orVlHFg)] |
 | **Docs** | [docs.samafi.xyz](https://docs.samafi.xyz) |
 | **Program (Devnet)** | [`DS2jsGXHzJGdovHDCzMBjDeNY3UHBX9jA9icwxjiLTxm`](https://explorer.solana.com/address/DS2jsGXHzJGdovHDCzMBjDeNY3UHBX9jA9icwxjiLTxm?cluster=devnet) |
 | **Track** | Long Tail hackathon: Trading & Financial Markets with CoinGecko data |
