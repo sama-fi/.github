@@ -67,9 +67,9 @@ Moving from one tokenized stock to another usually goes through a pool and a sta
 - **Activity and Explorer.** Follow every order, round, ring and transfer on Solana.
 - **Send and Receive.** Works on mobile, in light and dark mode.
 
-## What's new 
+## What's new since 1 December 2026
 
-Everything below was built for Solana during the hackathon window
+SAMA existed as a project before the hackathon. Everything below was built for Solana during the hackathon window (1 to 15 December 2026):
 
 - The SAMA settlement program in Anchor, deployed on Solana Devnet.
 - Round-based matching with rings of up to four wallets, each ring settled in one atomic transaction.
@@ -102,7 +102,7 @@ This track asks whether the numbers are right and whether the risk is visible. H
 
 **Endpoints used:** `/simple/price`, `/coins/{id}`, `/coins/{id}/ohlc`, `/coins/{id}/market_chart`, `/coins/markets` and `/news`. The key is read on the server only (`COINGECKO_PRO_KEY`, or `COINGECKO_API_KEY` for the Demo plan) and is never sent to the browser.
 
-Screens that show CoinGecko data name CoinGecko as the source next to the number.
+Every screen that shows CoinGecko data carries the CoinGecko logo next to it, linked to coingecko.com, and the sidebar shows it on every page.
 
 ## How Solana is used
 
@@ -187,6 +187,32 @@ Optional variables. The ones without `NEXT_PUBLIC_` stay on the server:
 
 Restart `pnpm dev` after you change `.env.local`. The full guide is at [docs.samafi.xyz/setup](https://docs.samafi.xyz/setup/).
 
+### Run the full stack locally (optional)
+
+Only needed if you want your own API instead of the hosted one. You need Rust (stable) and a CoinGecko key (a free Demo key works).
+
+```bash
+git clone https://github.com/sama-fi/sama-rust-backend.git
+cd sama-rust-backend
+cp .env.example .env
+# Edit .env: set SAMA_JWT_SECRET (32+ random characters) and COINGECKO_API_KEY (or COINGECKO_PRO_KEY)
+cargo run -p sama-api        # listens on 127.0.0.1:8080
+```
+
+Check it: `curl http://127.0.0.1:8080/readyz` and `curl http://127.0.0.1:8080/v1/prices`.
+
+Then point the frontend at it in `.env.local` and restart `pnpm dev`:
+
+```bash
+NEXT_PUBLIC_API_URL=http://127.0.0.1:8080
+```
+
+Add `localhost:3200` to `SAMA_ALLOWED_DOMAINS` and `http://localhost:3200` to `SAMA_ALLOWED_ORIGINS` in the backend `.env` (the example file already does). On Windows without MSVC, use the GNU toolchain, as described in the backend README.
+
+The Anchor program is already deployed on Devnet (`DS2j…LTxm`), so you don't need to build it. To read or test it, see [sama-contracts](https://github.com/sama-fi/sama-contracts): `cargo test -p sama-core` runs the settlement arithmetic tests on the host.
+
+All keys stay in `.env` files, which are git-ignored. Only the `.env.example` files, which hold no real values, are committed.
+
 ### Checks
 
 ```bash
@@ -247,10 +273,6 @@ No. SAMA coordinates the trades you choose, and Smart advice only explains and p
 ## Attribution
 
 Price, market and news data by [CoinGecko](https://www.coingecko.com).
-
-## License
-
-[ISI]
 
 ## Links
 
