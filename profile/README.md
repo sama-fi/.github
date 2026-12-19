@@ -279,7 +279,6 @@ Price, market and news data by [CoinGecko](https://www.coingecko.com).
 | | |
 |---|---|
 | **Website** | [samafi.xyz](https://samafi.xyz) |
-| **App** | [app.samafi.xyz](https://app.samafi.xyz) |
 | **Docs** | [docs.samafi.xyz](https://docs.samafi.xyz) · [How matching works](https://docs.samafi.xyz/matching/) · [Security model](https://docs.samafi.xyz/security/) |
 | **Support** | [support@samafi.xyz](mailto:support@samafi.xyz) |
 
