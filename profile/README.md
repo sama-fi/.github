@@ -9,7 +9,7 @@
 
 **Swap tokenized stocks and rebalance your portfolio on Solana, matched wallet to wallet.**
 
-[Website](https://samafi.xyz) &nbsp;·&nbsp; [App](https://app.samafi.xyz) &nbsp;·&nbsp; [Docs](https://docs.samafi.xyz) &nbsp;·&nbsp; [Demo video](#) <!-- [ISI: link YouTube atau Loom] -->
+[Website](https://samafi.xyz) &nbsp;·&nbsp; [App](https://samafi.xyz) &nbsp;·&nbsp; [Docs](https://docs.samafi.xyz) &nbsp;·&nbsp; [Demo video](#) <!-- [ISI: link YouTube atau Loom] -->
 
 [![Solana](https://img.shields.io/badge/Solana-devnet-000000?logo=solana&logoColor=white)](https://explorer.solana.com/address/DS2jsGXHzJGdovHDCzMBjDeNY3UHBX9jA9icwxjiLTxm?cluster=devnet)
 ![Anchor](https://img.shields.io/badge/Anchor-Rust-363636?logo=rust&logoColor=white)
